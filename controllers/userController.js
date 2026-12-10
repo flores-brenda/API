@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import {utilisateurs, creerUtilisateur} from "../models/user.js";
 
 // Nouvel utilisteurr
@@ -16,4 +17,18 @@ export function inscrireUtilisateur(req, res) {
     const nouvelUtilisateur = creerUtilisateur(nom, email, password);
 
     return res.status(201).json(nouvelUtilisateur);
+}
+
+
+// Conexion utilisateur
+export function connectUtilisateur(req, res) {
+    const {email, password} =req.body;
+    const utilisateur = utilisateurs.find(utilisateur => utilisateur.email === email);
+
+    if (!utilisateur || utilisateur.password !== password) {
+        return res.status(401).json({message : "Email ou password incorrect"});
+    }
+    const token = crypto.randomUUID();
+
+    return res.status(200).json({message : "Connexion reussie", token});
 }

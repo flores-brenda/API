@@ -28,7 +28,7 @@ export function connectUtilisateur(req, res) {
     if (!utilisateur || utilisateur.password !== password) {
         return res.status(401).json({message : "Email ou password incorrect"});
     }
-    const token = crypto.randomUUID();
+    utilisateur.token = crypto.randomUUID();
 
-    return res.status(200).json({message : "Connexion reussie", token});
+    return res.status(200).json({message : "Connexion reussie", token: utilisateur.token});
 }

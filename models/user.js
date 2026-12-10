@@ -1,15 +1,16 @@
+import crypto from "node:crypto";
+
 export const utilisateurs = [];
 
-export function creerUtilisateur(nom, email, motDePasse) {
+export function creerUtilisateur(nom, email, password) {
     const utilisateur = {
-        id: utilisateurs.length + 1,
+        id: crypto.randomUUID(),
         nom,
         email,
-        motDePasse
+        password
     };
 
     utilisateurs.push(utilisateur);
 
     return utilisateur;
 }
-

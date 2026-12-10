@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import {utilisateurs, creerUtilisateur} from "../models/user.js";
 
-// Nouvel utilisteurr
+// Nouvel utilisteur
 export function inscrireUtilisateur(req, res) {
     const{nom, email, password} = req.body;
     if (! nom || !email || !password) {
@@ -14,9 +14,9 @@ export function inscrireUtilisateur(req, res) {
             message: "Cet email existe déjà"});
     }
 
-    const nouvelUtilisateur = creerUtilisateur(nom, email, password);
+    creerUtilisateur(nom, email, password);
 
-    return res.status(201).json(nouvelUtilisateur);
+    return res.status(201).json({message: "Utilisateur créé"});
 }
 
 

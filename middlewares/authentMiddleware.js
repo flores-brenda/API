@@ -13,5 +13,7 @@ export function verifierToken(req, res, next) {
     return res.status(401).json({ message: "Jeton invalide" });
   }
 
+  req.utilisateur = utilisateur;
+  
   next();
 }

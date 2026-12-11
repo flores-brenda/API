@@ -17,5 +17,7 @@ export function reserverCreneau(req, res) {
         return res.status(409).json({ message: "Créneau déjà réservé" });
     }
     creneau.disponible = false;
+    creneau.reservePar = req.utilisateur.id;
+    
     res.status(200).json(creneau);
 }
